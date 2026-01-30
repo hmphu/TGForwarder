@@ -1,0 +1,10 @@
+services:
+  telegram-forwarder:
+    build: .
+    env_file:
+      - .env
+    environment:
+      - SESSION_DIR=/app/data
+    volumes:
+      - ./data:/app/data
+    restart: unless-stopped

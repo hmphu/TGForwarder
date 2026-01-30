@@ -57,14 +57,14 @@ class TelegramForwarder:
         if not self.forwarding_map:
             raise ValueError("No forwarding rules configured. Set either SOURCE_ID/TARGET_ID or FORWARDING_RULES.")
         
-        # Initialize Telegram client
+        session_dir = os.environ.get('SESSION_DIR', '.')
+        os.makedirs(session_dir, exist_ok=True)
+        
         if self.bot_token:
-            # Bot mode
-            self.client = TelegramClient('bot_session', self.api_id, self.api_hash)
+            self.client = TelegramClient(os.path.join(session_dir, 'bot_session'), self.api_id, self.api_hash)
             logger.info("Initialized in bot mode")
         else:
-            # User mode
-            self.client = TelegramClient('user_session', self.api_id, self.api_hash)
+            self.client = TelegramClient(os.path.join(session_dir, 'user_session'), self.api_id, self.api_hash)
             logger.info("Initialized in user mode")
     
     def _parse_forwarding_rules(self):
